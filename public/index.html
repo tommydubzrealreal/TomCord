@@ -1,0 +1,72 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TomCord</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <section id="auth" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-mark">T</div>
+      <h1>Welcome to TomCord</h1>
+      <p class="muted">Your space to talk, share, and hang out.</p>
+      <form id="authForm">
+        <label>Username<input id="username" autocomplete="username" minlength="3" maxlength="20" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
+        <button class="primary" id="authSubmit">Log in</button>
+      </form>
+      <p id="authError" class="error"></p>
+      <button class="link-button" id="toggleAuth">Need an account? Register</button>
+    </div>
+  </section>
+  <main id="app" class="app hidden">
+    <aside class="servers">
+      <div class="server-logo">T</div>
+      <div id="serverList"></div>
+      <button class="server-add" id="addServer" title="Create server">+</button>
+      <button class="server-add" id="logout" title="Log out">↪</button>
+    </aside>
+    <aside class="sidebar">
+      <header class="side-header">
+        <span id="serverName">TomCord</span>
+        <button id="addChannel" title="Create channel">＋</button>
+      </header>
+      <div class="side-section">TEXT CHANNELS</div>
+      <nav id="channelList"></nav>
+      <div class="side-section">DIRECT MESSAGES <button id="addDm">＋</button></div>
+      <nav id="userList"></nav>
+      <div class="profile">
+        <div class="avatar" id="myAvatar">T</div>
+        <div><b id="myName"></b><small>Online</small></div>
+      </div>
+    </aside>
+    <section class="chat">
+      <header class="chat-header">
+        <span class="hash">#</span>
+        <b id="channelName">general</b>
+        <span class="muted header-note">TomCord chat</span>
+      </header>
+      <div id="messages" class="messages">
+        <div class="welcome">
+          <h2>Welcome!</h2>
+          <p>This is the beginning of the conversation.</p>
+        </div>
+      </div>
+      <form id="messageForm" class="message-form">
+        <label class="upload-button" title="Upload image">
+          ＋
+          <input id="imageUpload" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+        </label>
+        <input id="messageInput" maxlength="2000" placeholder="Message #general" autocomplete="off">
+        <button class="send-button">➤</button>
+      </form>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
