@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: tomcord
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    disk:
+      name: tomcord-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: /var/data/tomcord.sqlite
+      - key: SESSION_SECRET
+        generateValue: true
